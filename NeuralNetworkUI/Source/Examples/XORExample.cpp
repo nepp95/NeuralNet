@@ -38,7 +38,8 @@ namespace NN
         for (uint32_t s = 0; s < m_Dataset.SampleCount && s < m_Outputs.size(); s++)
         {
             ImGui::Text(
-                "%.0f XOR %.0f = %.3f (target %.0f)", m_Dataset.Inputs[s * 2], m_Dataset.Inputs[s * 2 + 1], m_Outputs[s], m_Dataset.Targets[s]
+                "%.0f XOR %.0f = %.3f (target %.0f)", m_Dataset.Inputs[s * 2], m_Dataset.Inputs[s * 2 + 1], m_Outputs[s],
+                m_Dataset.Targets[s]
             );
         }
     }
@@ -65,8 +66,8 @@ namespace NN
             squaredError += (output - target) * (output - target);
         }
 
-        m_Epochs.push_back((m_Epochs.empty() ? 0.0f : m_Epochs.back()) + static_cast<float>(m_EpochsPerStep));
-        m_Accuracy.push_back(static_cast<float>(correct) / static_cast<float>(m_Dataset.SampleCount));
-        m_Loss.push_back(squaredError / static_cast<float>(m_Outputs.size()));
+        m_Epochs.emplace_back((m_Epochs.empty() ? 0.0f : m_Epochs.back()) + static_cast<float>(m_EpochsPerStep));
+        m_Accuracy.emplace_back(static_cast<float>(correct) / static_cast<float>(m_Dataset.SampleCount));
+        m_Loss.emplace_back(squaredError / static_cast<float>(m_Outputs.size()));
     }
 }
